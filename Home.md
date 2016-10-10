@@ -1,6 +1,8 @@
 Welcome to the silly wiki!
 
-欢迎查看sill的wiki文档, silly是一个轻量的、极简单的、底层采用C和lua语言混合开发，业务逻辑以lua语言开发为主的服务器程序框架。
+欢迎查看sill的wiki文档, silly是一个轻量的、极简单的服务器程序框架。
+
+silly底层采用C和lua语言混合开发，而上层业务逻辑开发则以lua语言开发为主。
 
 silly工作于传统的单进程单线程模型。主要解决socket连接管理及异步调用带来的麻烦（callback hell）。socket连接管理主要采用C代码编写，lua coroutine则被用来避免异步调用带来的麻烦。
 
