@@ -8,7 +8,7 @@ Silly在启动时需要读取配置文件以便可以找到lua层代码的入口
 - bootstrap： 用来指定lua逻辑层的入口代码，silly运行后会首先加载bootstrap中指定的lua代码文件。
 - lualib_path： 如果设置了此字段，silly在启动时会自动将配置的值追加到lua虚拟机中的package.path变量的值后面
 - lualib_cpath： 如果设置了此字段， silly在启动时会自动配置的值追加到lua虚拟机中的package.cpath变量的值后面
-- logpath： 当daemon配置为1时，所有的print都会被重定向到一个log文件中，logapth的值用于指定这个log文件的输出目录，如果不进行配置，则默认为当前silly所在的目录。log文件名不可修改格式为silly-[pid].log, 其中[pid]代表当前silly运行时进程的PID值。
+- logpath： 当daemon配置为1时，所有的print都会被重定向到一个log文件中，logapth的值用于指定这个log文件的输出目录，如果不进行配置，则默认为当前silly所在的目录。log文件名不可修改，格式为silly-[pid].log, 其中[pid]代表当前silly运行时进程的PID值。
 
 silly的env模块提供了一组访问接口：
 
