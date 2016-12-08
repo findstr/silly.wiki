@@ -10,7 +10,7 @@ Profiler可以采样定义区域的进入次数，及时间开销。 本身提�
 
 profiler.start/profiler.stop函数用于定义一个区域，通过name的值为此区域命名。
 
-profiler.dump函数用输入采样信息，调用profiler.dump支持有参数和无参数两种调用方式。
+profiler.dump函数用于输入采样信息，调用profiler.dump支持有参数和无参数两种调用方式。
 
 有参数时，仅返回通过参数指定的区域名的采样信息，可以类似如下代码来打印出采样信息。
 
