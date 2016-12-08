@@ -1,6 +1,6 @@
 Welcome to the silly wiki!
 
-欢迎查看sill的wiki文档, silly是一个轻量的、极简单的服务器程序框架。
+欢迎查看sill的wiki文档, silly是一个轻量的、极简的服务器程序框架。
 
 silly底层采用C和lua语言混合开发，而上层业务逻辑开发则以lua语言开发为主。
 
