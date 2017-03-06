@@ -3,7 +3,7 @@ silly核心代码不提供网络数据组包功能。这也意味着它对你的
 netpacket主要用于数据打包及组装，netpacket的定义的wire protocol如下：
 
 - 每一个完整的数据包分为两个部分:包头(head)和内容(body)。
-- head为字节序为小端的uint16_t类型，用于指明后面body的长度
+- head为字节序为大端的uint16_t类型，用于指明后面body的长度
 - body为head指明长度的一块二进制内存数据
 
 以C语言的数据结构来举个例子：
