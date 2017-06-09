@@ -27,28 +27,30 @@
 测试结果
 
         ====== PING_INLINE ======
-          100000 requests completed in 0.81 seconds
-          1000 parallel clients
-          3 bytes payload
-          keep alive: 1
-
-        0.00% <= 3 milliseconds
-        47.43% <= 4 milliseconds
-        97.60% <= 5 milliseconds
-        99.69% <= 6 milliseconds
-        100.00% <= 7 milliseconds
-        123915.74 requests per second
-
-        ====== PING_BULK ======
-          100000 requests completed in 0.81 seconds
+          100000 requests completed in 0.76 seconds
           1000 parallel clients
           3 bytes payload
           keep alive: 1
 
         0.00% <= 2 milliseconds
-        0.09% <= 3 milliseconds
-        39.89% <= 4 milliseconds
+        0.03% <= 3 milliseconds
+        70.15% <= 4 milliseconds
+        99.35% <= 5 milliseconds
+        99.70% <= 6 milliseconds
+        99.98% <= 7 milliseconds
+        100.00% <= 7 milliseconds
+        131926.12 requests per second
+
+        ====== PING_BULK ======
+          100000 requests completed in 0.77 seconds
+          1000 parallel clients
+          3 bytes payload
+          keep alive: 1
+
+        0.00% <= 2 milliseconds
+        0.08% <= 3 milliseconds
+        87.33% <= 4 milliseconds
         99.45% <= 5 milliseconds
-        99.79% <= 6 milliseconds
+        99.76% <= 6 milliseconds
         100.00% <= 6 milliseconds
-        123762.38 requests per second
+        130378.09 requests per second
