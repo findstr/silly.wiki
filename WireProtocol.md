@@ -38,8 +38,16 @@ netpacket目前被用在saux/msg.lua和saux/rpc.lua模块中进行组包和打�
 
 netstream并不进行数据组装，它把所有数据都当作字节流缓存起来，供外部程序以两种方式：
 
-- netstream.read(pool, nb, n) 读取按指定长度的数据
-- netstream.readline(pool, nb, n)读取所有数据直到碰到特定字符串才会停止（一般被用来读取一行）
+- netstream.read(nb, n) 读取按指定长度的数据
+- netstream.readline(nb, n)读取所有数据直到碰到特定字符串才会停止（一般被用来读取一行）
 
-netstream则被用在socket.lua模块中做缓冲区使用。
+接口:
+
+- netstream.push(nb, message) 将message（由socket_thread发出）中的数据压入nb([node buffer]socket缓冲区）。如果nb为nil, push函数会创建一个新的nb并返回。与netpacket不同的是，多个socket不可共用一个nb。因此message所属的fd(socket id)必须与nb一一对应。
+- netstream.read(nb, size) 从nb中读出size个字节，如果nb中数据不足，则返回nil。
+- netstream.readline(nb, delim) 从nb中读出一串以delim结尾的字符。如果没有以delim结尾的字符则返回nil。
+- netstream.check(nb) 返回当前nb中有多少字节数据
+- netstream.clear(nb) 请空nb中所有数据。
+
+netstream被用在socket.lua模块中做缓冲区使用。
 
