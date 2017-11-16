@@ -12,7 +12,7 @@
 
         local core = require "silly.core"
         local socket = require "socket"
-        local listenfd = socket.listen("@8000", function(fd, addr)
+        local listenfd = socket.listen(":8000", function(fd, addr)
                 while true do
                         local n = socket.readline(fd)
                         if not n then
