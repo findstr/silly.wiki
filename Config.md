@@ -10,13 +10,13 @@ Silly在启动时需要读取配置文件以便可以找到lua层代码的入口
 - lualib_cpath： 如果设置了此字段， silly在启动时会自动配置的值追加到lua虚拟机中的package.cpath变量的值后面
 - logpath： 当daemon配置为1时，stdout和stderr都会被重定向到一个log文件中，logapth的值用于指定这个log文件的输出目录，如果不进行配置，则默认为当前silly所在的目录。log文件名不可修改，名为silly.log。如果想要对log文件进行切分，可以使用logrotate工具来进行。当silly收到USR1信号时，会重新打开log文件，因此如果有需要，可以让logrotate在切分日志完成后，向silly进程发送USR1信号。
 
-silly的env模块提供了一组访问接口：
+silly的core模块提供了一组访问接口：
 
-        env.get(name)
-        env.set(name, value)
+        core.envget(name)
+        core.envset(name, value)
         
 
-env.get可以用来获取配置文件中某个字段的值，env.set可以用来修改配置文件中某个字段的值（需要注意的是：仅仅能修改加载到内存中的配置文件的值，并不会直接修改配置文件）。
+ core.envget可以用来获取配置文件中某个字段的值，core.envset可以用来修改配置文件中某个字段的值（需要注意的是：仅仅能修改加载到内存中的配置文件的值，并不会直接修改配置文件）。
 
 这意味着逻辑代码也可以访问和这个配置文件中的任意值字段（包括除上述五个字段之外新加的任意字段）。
 
