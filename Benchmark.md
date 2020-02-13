@@ -10,8 +10,8 @@
 
 测试代码
 
-        local core = require "silly.core"
-        local socket = require "socket"
+        local core = require "sys.core"
+        local socket = require "sys.socket"
         local listenfd = socket.listen(":8000", function(fd, addr)
                 while true do
                         local n = socket.readline(fd)
