@@ -24,7 +24,7 @@ info.call是则是指区域'zone'截止到profiler.dump函数之前，所调用�
 
         local info = profiler.dump()
         for k, v in pairs(info) do
-                printf(k, v.time, v.call)
+                print(k, v.time, v.call)
         end
 
 在采样代码中包含sleep或rpc call代码时, 仅靠以上三个函数所采样出的时间，会包含sleep的时间或rcp call的往返时间。
