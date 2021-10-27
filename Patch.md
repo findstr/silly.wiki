@@ -6,9 +6,10 @@ Silly提供了一个**patch**模块来为热修复做了一定的支持。
 ```
 通过该函数，我们可以将`new_module`中的状态重置到，当前`run_module`的当前的运行状态。
 
-这里的运行状态是指，`new_module`中所有函数用到的所有上值。即`new_module`中所有函数, 所用到的一切变量（包括上值为函数时用到的变量）, 均取自“运行函数”的当前状态。
+这里的运行状态是指，`new_module`中所有`导出函数`用到的所有上值(包括上值函数)。 即`new_module`中所有函数及上值函数所用到的一切变量, 均取自`run_module`的当前状态。
 
 当调用完patch函数之后, `run_module`中所有函数将被替换为"`new_module`"中的新函数，例如：
+
 ```Lua
         local env = {}
         local runm = require "module"
