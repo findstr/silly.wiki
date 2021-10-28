@@ -15,7 +15,7 @@ Silly并不直接提供热修复功能, 但是提供了**sys.patch**模块来为
 **注意事项**
 
 - 热修复脚本应该只用于修复局部性bug, 如果使用此功能来进行功能热更新，需要三思而行。
-- 如果某个函数引用了一个Table, 而这个Table又引用了函数, 则被Table引用的函数及其上值不会被`sys.patch.collectupval`收集到, 需要热修复脚本在拿到Table之后再次调用`sys.patch.collectupval`来进行收集。
+- 如果某个函数引用了一个Table, 而这个Table又引用了另外的函数, 则被Table引用的函数及其上值不会被`sys.patch.collectupval`收集到, 需要热修复脚本在拿到Table之后再次调用`sys.patch.collectupval`来进行收集。
 - 对于`sys.patch.join`返回的上值路径列表, 必须仔细检查, 以确保上值引用的正确性。
 
 在下面的例子中, 使用`M2`来修复`M1`。 由于`M1.foo`中不含有上值`b`, 因此`sys.patch.join`不能正确处理`M2.foo`中上值`b`的引用。
