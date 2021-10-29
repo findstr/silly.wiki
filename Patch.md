@@ -4,7 +4,7 @@ Silly并不直接提供热修复功能, 但是提供了**sys.patch**模块来为
 
 - `sys.patch.create` 用于创建一个热修复上下文, 以便在随后的修复操作中做一些必要的缓存。
 - `sys.patch.collectupval(f_or_t)`用于收集一个或一组函数的上值信息, 该函数会递归遍历所有上值为函数的上值。
-- `sys.patch.join(f1, f2)/sys.patch.join((f1, up1, f2, up2)`用于将f1函数的上值以上**值名字**为关联信息引用f2的上值, 如果f1的某个上值名字不存在于f2的上值列表中,则这个上值的路径将会被存储到路径列表中, `sys.patch.join`在执行完之后, 总是会返回一个路径列表, 即使这个列表为空。
+- `sys.patch.join(f1, f2)/sys.patch.join(f1, up1, f2, up2)`用于将f1函数的上值以上**值名字**为关联信息引用f2的上值, 如果f1的某个上值名字不存在于f2的上值列表中,则这个上值的路径将会被存储到路径列表中, `sys.patch.join`在执行完之后, 总是会返回一个路径列表, 即使这个列表为空。
 
 在[console模块](https://github.com/findstr/silly/blob/master/lualib/sys/console.lua)中提供了inject命令，使用该命令可以在沙盒中运行一段指定的代码。同样可以使用该指令来运行**修复脚本**, 以达到热修复的目的。
 
