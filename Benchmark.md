@@ -2,55 +2,135 @@
 
 命令行
 
-        redis-benchmark -t ping -p 8000 -c 1000 -n 100000
+```
+./redis-benchmark -t ping -c 100 -n 100000 
+```
         
 测试机型
 
-        CPU：Intel(R) Core(TM) i5-4440 CPU @ 3.10GHz
+```
+CPU：IIntel(R) Core(TM) i7-10700 CPU @ 2.90GHz
+```
 
 测试代码
+```lua
+local core = require "core"
+local json = require "core.json"
+local tcp = require "core.net.tcp"
 
-        local core = require "sys.core"
-        local socket = require "sys.socket"
-        local listenfd = socket.listen(":8000", function(fd, addr)
-                while true do
-                        local n = socket.readline(fd)
-                        if not n then
-                                return
-                        end
-                        if n == "PING\r\n" then
-                                socket.write(fd, "+PONG\r\n")
-                        end
+local readline = tcp.readline
+local write = tcp.write
+
+local listenfd = tcp.listen("127.0.0.1:6379", function(fd, addr)
+        while true do
+                local l = readline(fd)
+                if not l then
+                        break
                 end
-        end)
+                if l == "save\r\n" then
+                        write(fd, "*2\r\n$4\r\nsave\r\n$23\r\n3600 1 300 100 60 10000\r\n")
+                elseif l == "appendonly\r\n" then
+                        write(fd, "*2\r\n$10\r\nappendonly\r\n$2\r\nno\r\n")
+                elseif l == "PING\r\n" then
+                        write(fd, "+PONG\r\n")
+                end
+        end
+end)
+                                 
+```
 
 测试结果
+```
+====== PING_INLINE ======
+  100000 requests completed in 0.42 seconds
+  100 parallel clients
+  3 bytes payload
+  keep alive: 1
+  host configuration "save": 3600 1 300 100 60 10000
+  host configuration "appendonly": no
+  multi-thread: no
 
-        ====== PING_INLINE ======
-          100000 requests completed in 0.76 seconds
-          1000 parallel clients
-          3 bytes payload
-          keep alive: 1
+Latency by percentile distribution:
+0.000% <= 0.087 milliseconds (cumulative count 1)
+50.000% <= 0.223 milliseconds (cumulative count 53428)
+75.000% <= 0.247 milliseconds (cumulative count 82236)
+87.500% <= 0.263 milliseconds (cumulative count 90896)
+93.750% <= 0.279 milliseconds (cumulative count 95021)
+96.875% <= 0.295 milliseconds (cumulative count 96880)
+98.438% <= 0.327 milliseconds (cumulative count 98451)
+99.219% <= 0.391 milliseconds (cumulative count 99243)
+99.609% <= 0.455 milliseconds (cumulative count 99642)
+99.805% <= 0.983 milliseconds (cumulative count 99806)
+99.902% <= 1.007 milliseconds (cumulative count 99905)
+99.951% <= 1.183 milliseconds (cumulative count 99953)
+99.976% <= 1.503 milliseconds (cumulative count 99976)
+99.988% <= 1.511 milliseconds (cumulative count 99990)
+99.994% <= 1.527 milliseconds (cumulative count 100000)
+100.000% <= 1.527 milliseconds (cumulative count 100000)
 
-        0.00% <= 2 milliseconds
-        0.03% <= 3 milliseconds
-        70.15% <= 4 milliseconds
-        99.35% <= 5 milliseconds
-        99.70% <= 6 milliseconds
-        99.98% <= 7 milliseconds
-        100.00% <= 7 milliseconds
-        131926.12 requests per second
+Cumulative distribution of latencies:
+0.006% <= 0.103 milliseconds (cumulative count 6)
+25.212% <= 0.207 milliseconds (cumulative count 25212)
+97.423% <= 0.303 milliseconds (cumulative count 97423)
+99.369% <= 0.407 milliseconds (cumulative count 99369)
+99.697% <= 0.503 milliseconds (cumulative count 99697)
+99.763% <= 0.607 milliseconds (cumulative count 99763)
+99.765% <= 0.703 milliseconds (cumulative count 99765)
+99.905% <= 1.007 milliseconds (cumulative count 99905)
+99.962% <= 1.207 milliseconds (cumulative count 99962)
+99.976% <= 1.503 milliseconds (cumulative count 99976)
+100.000% <= 1.607 milliseconds (cumulative count 100000)
 
-        ====== PING_BULK ======
-          100000 requests completed in 0.77 seconds
-          1000 parallel clients
-          3 bytes payload
-          keep alive: 1
+Summary:
+  throughput summary: 235849.06 requests per second
+  latency summary (msec):
+          avg       min       p50       p95       p99       max
+        0.230     0.080     0.223     0.279     0.367     1.527
 
-        0.00% <= 2 milliseconds
-        0.08% <= 3 milliseconds
-        87.33% <= 4 milliseconds
-        99.45% <= 5 milliseconds
-        99.76% <= 6 milliseconds
-        100.00% <= 6 milliseconds
-        130378.09 requests per second
+====== PING_MBULK ======
+  100000 requests completed in 0.44 seconds
+  100 parallel clients
+  3 bytes payload
+  keep alive: 1
+  host configuration "save": 3600 1 300 100 60 10000
+  host configuration "appendonly": no
+  multi-thread: no
+
+Latency by percentile distribution:
+0.000% <= 0.143 milliseconds (cumulative count 1)
+50.000% <= 0.231 milliseconds (cumulative count 53801)
+75.000% <= 0.255 milliseconds (cumulative count 78576)
+87.500% <= 0.279 milliseconds (cumulative count 89337)
+93.750% <= 0.311 milliseconds (cumulative count 93872)
+96.875% <= 0.391 milliseconds (cumulative count 97004)
+98.438% <= 0.447 milliseconds (cumulative count 98524)
+99.219% <= 0.495 milliseconds (cumulative count 99232)
+99.609% <= 0.559 milliseconds (cumulative count 99644)
+99.805% <= 0.639 milliseconds (cumulative count 99811)
+99.902% <= 0.679 milliseconds (cumulative count 99904)
+99.951% <= 0.791 milliseconds (cumulative count 99954)
+99.976% <= 0.839 milliseconds (cumulative count 99981)
+99.988% <= 0.855 milliseconds (cumulative count 99992)
+99.994% <= 0.863 milliseconds (cumulative count 99997)
+99.998% <= 0.879 milliseconds (cumulative count 99999)
+99.999% <= 0.887 milliseconds (cumulative count 100000)
+100.000% <= 0.887 milliseconds (cumulative count 100000)
+
+
+Cumulative distribution of latencies:
+0.000% <= 0.103 milliseconds (cumulative count 0)
+20.267% <= 0.207 milliseconds (cumulative count 20267)
+93.185% <= 0.303 milliseconds (cumulative count 93185)
+97.642% <= 0.407 milliseconds (cumulative count 97642)
+99.303% <= 0.503 milliseconds (cumulative count 99303)
+99.750% <= 0.607 milliseconds (cumulative count 99750)
+99.920% <= 0.703 milliseconds (cumulative count 99920)
+99.960% <= 0.807 milliseconds (cumulative count 99960)
+100.000% <= 0.903 milliseconds (cumulative count 100000)
+
+Summary:
+  throughput summary: 224719.11 requests per second
+  latency summary (msec):
+          avg       min       p50       p95       p99       max
+        0.241     0.136     0.231     0.335     0.479     0.887
+```
