@@ -9,7 +9,7 @@
 测试机型
 
 ```
-CPU：IIntel(R) Core(TM) i7-10700 CPU @ 2.90GHz
+CPU：Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz
 ```
 
 测试代码
